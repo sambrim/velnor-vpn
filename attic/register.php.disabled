@@ -1,0 +1,83 @@
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../app/bootstrap.php';
+
+if (auth_check()) {
+    redirect('/dashboard.php');
+}
+
+$error    = '';
+$username = '';
+
+if (is_post()) {
+    csrf_verify();
+
+    $username = post_str('username', 32);
+    $password = post_password('password');
+    $confirm  = post_password('password_confirm');
+
+    [$ok, $message] = auth_register($username, $password, $confirm);
+
+    if ($ok) {
+        redirect('/index.php?notice=registered');
+    }
+    $error = $message;
+}
+
+$pageTitle = 'Create account';
+$mainClass = 'gate';
+require APP_ROOT . '/views/header.php';
+?>
+
+<p class="gate__mark">velnor</p>
+
+<div class="card">
+  <h1>Create an account</h1>
+
+  <?php if ($error !== ''): ?>
+    <p class="note note--error"><?= e($error) ?></p>
+  <?php endif; ?>
+
+  <?php if (!config('security.registration_open')): ?>
+    <p class="note">Registration is closed. Ask an administrator for an account.</p>
+  <?php else: ?>
+  <form method="post" action="/register.php">
+    <?= csrf_field() ?>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" maxlength="32" required
+             pattern="[A-Za-z0-9_]{3,32}"
+             autocomplete="username" autocapitalize="none" spellcheck="false"
+             value="<?= e($username) ?>">
+      <p class="field__hint">3–32 characters. Letters, numbers and underscores.</p>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required
+             minlength="<?= (int) config('security.password_min_length') ?>"
+             maxlength="<?= password_max_length() ?>"
+             autocomplete="new-password">
+      <p class="field__hint">
+        At least <?= (int) config('security.password_min_length') ?> characters.
+        Length beats complexity — a passphrase works well.
+      </p>
+    </div>
+
+    <div class="field">
+      <label for="password_confirm">Repeat password</label>
+      <input type="password" id="password_confirm" name="password_confirm" required
+             maxlength="<?= password_max_length() ?>"
+             autocomplete="new-password">
+    </div>
+
+    <button class="btn btn--full" type="submit">Create account</button>
+  </form>
+  <?php endif; ?>
+</div>
+
+<p class="card__aside">Already registered? <a href="/index.php">Sign in</a>.</p>
+
+<?php require APP_ROOT . '/views/footer.php'; ?>
