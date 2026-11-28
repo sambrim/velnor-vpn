@@ -1,13 +1,13 @@
 # Velnor VPN
 
-A lightweight, self-hosted VPN service built with WireGuard and PHP. End-to-end encrypted. No logs. No tracking. Privacy by design.
+A fully self-hosted VPN service built with WireGuard and PHP. End-to-end encrypted. No logs. No tracking. Privacy by design.
 
 ## Features
 
 - **End-to-End Encrypted** — All traffic encrypted with WireGuard's modern cryptography
 - **Secure Authentication** — CSRF protection, brute-force throttling, Argon2id password hashing
-- **Norway-Based** — Servers hosted in Norway, subject to GDPR and Norwegian privacy law
-- **No Logs** — We keep no records of your activity or IP history
+- **Self-hosted** — Servers hosted wherever you choose
+- **No Logs** — No records of user activity or IP history
 - **Session Management** — Fingerprinted sessions, automatic timeout, secure cookies
 - **Admin Dashboard** — Manage users, view sign-in logs, reset passwords
 
@@ -23,7 +23,7 @@ A lightweight, self-hosted VPN service built with WireGuard and PHP. End-to-end 
 ## Architecture
 
 ```
-/var/www/velnor.no/
+/var/www/yourdomain.com/
 ├── app/                    # Application code (outside web root)
 │   ├── bootstrap.php       # Entry point
 │   ├── config.php          # Configuration
@@ -46,7 +46,7 @@ A lightweight, self-hosted VPN service built with WireGuard and PHP. End-to-end 
 │   ├── favicon.svg
 │   └── manifest.json
 └── deploy/
-    ├── nginx-velnor.no.conf
+    ├── nginx-yourdomain.com.conf
     └── velnor-wg            # Privileged WireGuard helper
 ```
 
@@ -94,17 +94,17 @@ Copy `app/config.php` and update:
 ### 5. Nginx
 
 ```bash
-sudo cp deploy/nginx-velnor.no.conf /etc/nginx/sites-available/velnor.no
-sudo ln -s /etc/nginx/sites-available/velnor.no /etc/nginx/sites-enabled/
+sudo cp deploy/nginx-yourdomain.com.conf /etc/nginx/sites-available/yourdomain.com
+sudo ln -s /etc/nginx/sites-available/yourdomain.com /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
 ### 6. Permissions
 
 ```bash
-sudo chown -R root:www-data /var/www/velnor.no
-sudo find /var/www/velnor.no -type d -exec chmod 750 {} \;
-sudo find /var/www/velnor.no -type f -exec chmod 640 {} \;
+sudo chown -R root:www-data /var/www/yourdomain.com
+sudo find /var/www/yourdomain.com -type d -exec chmod 750 {} \;
+sudo find /var/www/yourdomain.com -type f -exec chmod 640 {} \;
 ```
 
 ### 7. Enable IP Forwarding
@@ -124,7 +124,7 @@ sudo wg show
 
 ## Usage
 
-1. Visit `https://velnor.no/` and create an account (first account becomes admin)
+1. Visit `https://yourdomain.com/` and create an account (first account becomes admin)
 2. Sign in to the dashboard
 3. Generate a VPN configuration
 4. Download the `.conf` file and import into WireGuard app
@@ -211,10 +211,4 @@ We don't collect, log, or store:
 
 Your data belongs to you.
 
-## License
-
-Private project. Not for public distribution.
-
 ---
-
-**Made with security and privacy in mind.** 🇳🇴
