@@ -4,12 +4,12 @@ A fully self-hosted VPN service built with WireGuard and PHP. End-to-end encrypt
 
 ## Features
 
-- **End-to-End Encrypted** — All traffic encrypted with WireGuard's modern cryptography
-- **Secure Authentication** — CSRF protection, brute-force throttling, Argon2id password hashing
-- **Self-hosted** — Servers hosted wherever you choose
-- **No Logs** — No records of user activity or IP history
-- **Session Management** — Fingerprinted sessions, automatic timeout, secure cookies
-- **Admin Dashboard** — Manage users, view sign-in logs, reset passwords
+- **End-to-End Encrypted** - All traffic encrypted with WireGuard's modern cryptography
+- **Secure Authentication** - CSRF protection, brute-force throttling, Argon2id password hashing
+- **Self-hosted** - Servers hosted wherever you choose
+- **No Logs** - No records of user activity or IP history
+- **Session Management** - Fingerprinted sessions, automatic timeout, secure cookies
+- **Admin Dashboard** - Manage users, view sign-in logs, reset passwords
 
 ## Tech Stack
 
@@ -132,14 +132,14 @@ sudo wg show
 
 ## Security Features
 
-- **Prepared Statements** — All SQL queries use PDO prepared statements; no string interpolation
-- **CSRF Protection** — Per-session tokens on all state-changing operations
-- **Password Hashing** — Argon2id (PHP 8.5) or bcrypt cost 12
-- **Brute-Force Throttling** — 5 failed attempts locks an account for 15 minutes; 20 failures from one IP blocks that address
-- **Session Fingerprinting** — User-agent hash tied to session; stolen cookies unusable elsewhere
-- **Content Security Policy** — `default-src 'none'` with strict allowlist
-- **HTTPS Only** — HTTP redirects to HTTPS; HSTS header set
-- **No Private Key Storage** — Client private keys are generated once and never persisted
+- **Prepared Statements** - All SQL queries use PDO prepared statements; no string interpolation
+- **CSRF Protection** - Per-session tokens on all state-changing operations
+- **Password Hashing** - Argon2id (PHP 8.5) or bcrypt cost 12
+- **Brute-Force Throttling** - 5 failed attempts locks an account for 15 minutes; 20 failures from one IP blocks that address
+- **Session Fingerprinting** - User-agent hash tied to session; stolen cookies unusable elsewhere
+- **Content Security Policy** - `default-src 'none'` with strict allowlist
+- **HTTPS Only** - HTTP redirects to HTTPS; HSTS header set
+- **No Private Key Storage** - Client private keys are generated once and never persisted
 
 ## Admin Panel
 
